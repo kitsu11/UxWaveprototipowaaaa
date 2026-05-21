@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar - UXWAVE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="publicar.css">
+</head>
+<body>
+    <!-- HEADER CON NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-logo">
+                    <a href="index.html">UXWAVE</a>
+                </div>
+                <ul class="navbar-menu">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="revista.html" class="nav-link">Revista</a></li>
+                    <li><a href="tendencias.html" class="nav-link">Tendencias</a></li>
+                    <li><a href="articulos.html" class="nav-link">Artículos</a></li>
+                    <li><a href="publicar.html" class="nav-link active">Publicar</a></li>
+                    <li><a href="#sobre" class="nav-link"></a></li>
+                </ul>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <section id="publicar" class="publicar">
+            <div class="publicar-container">
+                <h2>Publica tu artículo</h2>
+                <p class="publicar-intro">Comparte tus conocimientos con la comunidad de diseño digital</p>
+                <form class="publish-form" id="publishForm">
+                    <div class="form-group">
+                        <label for="titulo">Título del artículo *</label>
+                        <input type="text" id="titulo" name="titulo" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="categoria">Categoría *</label>
+                            <select id="categoria" name="categoria" required>
+                                <option value="">Selecciona una categoría</option>
+                                <option value="ux">UX</option>
+                                <option value="ui">UI</option>
+                                <option value="investigacion">Investigación</option>
+                                <option value="prototipado">Prototipado</option>
+                                <option value="herramientas">Herramientas</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="autor">Nombre del autor *</label>
+                            <input type="text" id="autor" name="autor" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="portada">Imagen de portada (URL) *</label>
+                        <input type="url" id="portada" name="portada" placeholder="https://ejemplo.com/imagen.jpg" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Descripción breve *</label>
+                        <input type="text" id="descripcion" name="descripcion" maxlength="200" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contenido">Contenido del artículo *</label>
+                        <textarea id="contenido" name="contenido" rows="10" required></textarea>
+                    </div>
+
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="terminos" name="terminos" required>
+                        <label for="terminos">Acepto los términos y condiciones *</label>
+                    </div>
+
+                    <button type="submit" class="cta-button">Enviar artículo</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 UXWAVE. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

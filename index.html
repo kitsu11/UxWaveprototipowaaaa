@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UXWAVE - Revista Digital de UX/UI y Diseño</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- NAVBAR FIJA -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <a href="#inicio">UXWAVE</a>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="revista.html" class="nav-link">Revista</a></li>
+                <li><a href="tendencias.html" class="nav-link">Tendencias</a></li>
+                <li><a href="articulos.html" class="nav-link">Artículos</a></li>
+                <li><a href="publicar.html" class="nav-link">Publicar</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- SECCIÓN INICIO -->
+    <section id="inicio" class="inicio">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">UXWAVE</h1>
+                <p class="hero-subtitle">Revista digital sobre UX, diseño y experiencia digital</p>
+                <button class="cta-button">Explorar artículos</button>
+            </div>
+            <div class="hero-illustration">
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Forma abstracta minimalista de UX/UI -->
+                    <circle cx="200" cy="200" r="150" fill="none" stroke="#C17284" stroke-width="2" opacity="0.3"/>
+                    <circle cx="200" cy="200" r="100" fill="none" stroke="#C17284" stroke-width="2" opacity="0.5"/>
+                    <circle cx="200" cy="200" r="50" fill="#C17284" opacity="0.8"/>
+                    <rect x="100" y="100" width="200" height="200" fill="none" stroke="#C17284" stroke-width="2" rx="10" opacity="0.3"/>
+                    <circle cx="150" cy="150" r="20" fill="#C17284" opacity="0.6"/>
+                    <circle cx="250" cy="150" r="20" fill="#C17284" opacity="0.6"/>
+                    <circle cx="150" cy="250" r="20" fill="#C17284" opacity="0.6"/>
+                    <circle cx="250" cy="250" r="20" fill="#C17284" opacity="0.6"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Artículos Recientes -->
+        <section class="recent-articles">
+            <h2>Artículos recientes</h2>
+            <div class="articles-grid">
+                <a class="article-link" href="detalle.html?item=recent-1">
+                    <article class="article-card">
+                        <div class="article-image" style="background: linear-gradient(135deg, #C17284, #8B5A6F);"></div>
+                        <h3>La evolución del diseño minimalista en 2026</h3>
+                        <p>Descubre cómo el minimalismo sigue redefiniendo la experiencia digital</p>
+                        <span class="article-category">Diseño</span>
+                    </article>
+                </a>
+                <a class="article-link" href="detalle.html?item=recent-2">
+                    <article class="article-card">
+                        <div class="article-image" style="background: linear-gradient(135deg, #6B8B95, #4A5F6F);"></div>
+                        <h3>Accesibilidad: más que un requisito</h3>
+                        <p>Explorando cómo la inclusión mejora el diseño para todos</p>
+                        <span class="article-category">UX</span>
+                    </article>
+                </a>
+                <a class="article-link" href="detalle.html?item=recent-3">
+                    <article class="article-card">
+                        <div class="article-image" style="background: linear-gradient(135deg, #9B7084, #6F5A7F);"></div>
+                        <h3>Microinteracciones que cautivan</h3>
+                        <p>Pequeños detalles que generan gran impacto en la experiencia</p>
+                        <span class="article-category">Interacción</span>
+                    </article>
+                </a>
+            </div>
+        </section>
+
+        <!-- Tendencias Destacadas -->
+        <section class="featured-trends">
+            <h2>Tendencias destacadas</h2>
+            <div class="trends-preview">
+                <a class="trend-link" href="detalle.html?item=trend-1">
+                    <div class="trend-item">
+                        <div class="trend-icon">🤖</div>
+                        <h3>AI en UX</h3>
+                    </div>
+                </a>
+                <a class="trend-link" href="detalle.html?item=trend-2">
+                    <div class="trend-item">
+                        <div class="trend-icon">🌌</div>
+                        <h3>Diseño inmersivo</h3>
+                    </div>
+                </a>
+                <a class="trend-link" href="detalle.html?item=trend-3">
+                    <div class="trend-item">
+                        <div class="trend-icon">✨</div>
+                        <h3>Microinteracciones</h3>
+                    </div>
+                </a>
+                <a class="trend-link" href="detalle.html?item=trend-4">
+                    <div class="trend-item">
+                        <div class="trend-icon">🎯</div>
+                        <h3>UX Inmersiva</h3>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </section>
+
+    <!-- SECCIÓN REVISTA -->
+    <section id="revista" class="revista">
+        <div class="revista-container">
+            <h2>Nuestras Revistas</h2>
+            <p class="revista-intro">Accede a nuestras ediciones especiales sobre diseño, UX/UI y tendencias digitales</p>
+            
+            <!-- Listado de Revistas -->
+            <div class="revistas-list">
+                <!-- Revista 1 -->
+                <div class="revista-card">
+                    <div class="revista-card-layout">
+                        <!-- Panel Izquierdo - Imagen -->
+                        <div class="revista-card-image">
+                            <img src="IMG/1.png" alt="UXWAVE #01 - IA & UX Design">
+                            <div class="revista-page-count">20 páginas</div>
+                        </div>
+
+                        <!-- Panel Derecho - Información -->
+                        <div class="revista-card-info">
+                            <div class="revista-header-info">
+                                <h3>Edición #01 — Inaugural</h3>
+                                <div class="edition-badge-new">EDICIÓN #1</div>
+                            </div>
+
+                            <div class="revista-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">Tema central</span>
+                                    <span class="meta-value">UX Design</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Fecha</span>
+                                    <span class="meta-value">Marzo 2026</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Páginas</span>
+                                    <span class="meta-value">20 páginas</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Idioma</span>
+                                    <span class="meta-value">Español</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">Formato</span>
+                                    <span class="meta-value">Digital (PDF + Web)</span>
+                                </div>
+                            </div>
+
+                            <div class="revista-description">
+                                <h4>Sobre esta edición</h4>
+                                <p>En esta edicio se muestran los trabajos de investigacion sobre UX Design en sus diversas aplicaciones en la vida</p>
+                            </div>
+
+                            <div class="revista-content">
+                                <h4>Contenido</h4>
+                                <ol>
+                                    <li>La IA en el proceso de diseño</li>
+                                    <li>Entrevista: Designing for AI</li>
+                                    <li>Top tendencias 2026</li>
+                                    <li>Herramientas imprescindibles</li>
+                                    <li>Case study: Rediseño con IA</li>
+                                    <li>Recursos y lecturas recomendadas</li>
+                                </ol>
+                            </div>
+
+                            <div class="revista-actions">
+                                <a href="revista-viewer.html?edition=1" class="btn-view">
+                                    <span class="btn-icon">📖</span>
+                                    Ver Online
+                                </a>
+                                <a href="REVISTA UX WAVE V14.pdf" download class="btn-download">
+                                    <span class="btn-icon">⬇</span>
+                                    Descargar PDF
+                                </a>
+                            </div>
+
+                            <div class="revista-coming">
+                                <p><strong>Próximamente:</strong></p>
+                                <p>Edición #02 — Diseño Inclusivo y Accesibilidad (Junio 2026)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN TENDENCIAS -->
+    <section id="tendencias" class="tendencias">
+        <h2>Tendencias en UX/UI</h2>
+        <div class="trends-grid">
+            <a class="article-full-link" href="detalle.html?item=trend-5">
+                <div class="trend-card">
+                    <div class="trend-card-image" style="background: linear-gradient(135deg, #C17284, #8B5A6F);"></div>
+                    <div class="trend-card-content">
+                        <span class="trend-tag">Tecnología</span>
+                        <h3>AI en UX: Personalizando experiencias</h3>
+                        <p>Cómo la inteligencia artificial está revolucionando el diseño personalizado</p>
+                    </div>
+                </div>
+            </a>
+            <a class="article-full-link" href="detalle.html?item=trend-6">
+                <div class="trend-card">
+                    <div class="trend-card-image" style="background: linear-gradient(135deg, #6B8B95, #4A5F6F);"></div>
+                    <div class="trend-card-content">
+                        <span class="trend-tag">Inmersión</span>
+                        <h3>Diseño Inmersivo 3D</h3>
+                        <p>Interfaces tridimensionales que transforman la forma de interactuar</p>
+                    </div>
+                </div>
+            </a>
+            <a class="article-full-link" href="detalle.html?item=trend-7">
+                <div class="trend-card">
+                    <div class="trend-card-image" style="background: linear-gradient(135deg, #9B7084, #6F5A7F);"></div>
+                    <div class="trend-card-content">
+                        <span class="trend-tag">Detalles</span>
+                        <h3>Microinteracciones que enamoran</h3>
+                        <p>Los pequeños detalles que hacen la diferencia en UX</p>
+                    </div>
+                </div>
+            </a>
+            <a class="article-full-link" href="detalle.html?item=trend-8">
+                <div class="trend-card">
+                    <div class="trend-card-image" style="background: linear-gradient(135deg, #7A6B9F, #5A4A7F);"></div>
+                    <div class="trend-card-content">
+                        <span class="trend-tag">Realidad</span>
+                        <h3>UX para Realidad Aumentada</h3>
+                        <p>Diseñando interfaces para experiencias de realidad aumentada</p>
+                    </div>
+                </div>
+            </a>
+            <a class="article-full-link" href="detalle.html?item=trend-9">
+                <div class="trend-card">
+                    <div class="trend-card-image" style="background: linear-gradient(135deg, #8B7F6B, #6F5F4F);"></div>
+                    <div class="trend-card-content">
+                        <span class="trend-tag">Accesibilidad</span>
+                        <h3>Diseño Inclusivo y Accesible</h3>
+                        <p>Creando experiencias para todos sin excepciones</p>
+                    </div>
+                </div>
+            </a>
+            <a class="article-full-link" href="detalle.html?item=trend-10">
+                <div class="trend-card">
+                    <div class="trend-card-image" style="background: linear-gradient(135deg, #C19B84, #9F7F68);"></div>
+                    <div class="trend-card-content">
+                        <span class="trend-tag">Sostenibilidad</span>
+                        <h3>Diseño Sustentable</h3>
+                        <p>UX conscious: diseño responsable con el medio ambiente</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN ARTÍCULOS -->
+    <section id="articulos" class="articulos">
+        <h2>Nuestros Artículos</h2>
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="ux">UX</button>
+            <button class="filter-btn" data-filter="ui">UI</button>
+            <button class="filter-btn" data-filter="investigacion">Investigación</button>
+            <button class="filter-btn" data-filter="herramientas">Herramientas</button>
+        </div>
+        <div class="articles-full-grid">
+            <a class="article-full-link" href="detalle.html?item=article-1">
+                <article class="article-full-card" data-category="ux">
+                    <div class="article-full-image" style="background: linear-gradient(135deg, #C17284, #8B5A6F);"></div>
+                    <div class="article-full-content">
+                        <span class="article-tag">UX</span>
+                        <h3>El futuro del UX Research</h3>
+                        <p>Explorando nuevas metodologías para entender mejor a los usuarios</p>
+                        <div class="article-meta">
+                            <span class="author">Por: María García</span>
+                            <span class="date">15 Mar 2026</span>
+                            <span class="reading-time">5 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+            </a>
+
+            <a class="article-full-link" href="detalle.html?item=article-2">
+                <article class="article-full-card" data-category="ui">
+                    <div class="article-full-image" style="background: linear-gradient(135deg, #6B8B95, #4A5F6F);"></div>
+                    <div class="article-full-content">
+                        <span class="article-tag">UI</span>
+                        <h3>Sistema de Diseño moderno</h3>
+                        <p>Cómo construir un design system consistente y escalable</p>
+                        <div class="article-meta">
+                            <span class="author">Por: Jhojan</span>
+                            <span class="date">14 Mar 2026</span>
+                            <span class="reading-time">8 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+            </a>
+
+            <a class="article-full-link" href="detalle.html?item=article-3">
+                <article class="article-full-card" data-category="investigacion">
+                    <div class="article-full-image" style="background: linear-gradient(135deg, #9B7084, #6F5A7F);"></div>
+                    <div class="article-full-content">
+                        <span class="article-tag">Investigación</span>
+                        <h3>Comportamiento del usuario en e-commerce</h3>
+                        <p>Análisis profundo de cómo los usuarios compran en línea</p>
+                        <div class="article-meta">
+                            <span class="author">Por: Ana Rodríguez</span>
+                            <span class="date">13 Mar 2026</span>
+                            <span class="reading-time">10 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+            </a>
+
+            <a class="article-full-link" href="detalle.html?item=article-4">
+                <article class="article-full-card" data-category="herramientas">
+                    <div class="article-full-image" style="background: linear-gradient(135deg, #7A6B9F, #5A4A7F);"></div>
+                    <div class="article-full-content">
+                        <span class="article-tag">Herramientas</span>
+                        <h3>Comparativa de herramientas de prototipado 2026</h3>
+                        <p>Conoce las mejores herramientas para crear prototipos funcionales</p>
+                        <div class="article-meta">
+                            <span class="author">Por: Juan Martínez</span>
+                            <span class="date">12 Mar 2026</span>
+                            <span class="reading-time">7 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+            </a>
+
+            <a class="article-full-link" href="detalle.html?item=article-5">
+                <article class="article-full-card" data-category="ux">
+                    <div class="article-full-image" style="background: linear-gradient(135deg, #8B7F6B, #6F5F4F);"></div>
+                    <div class="article-full-content">
+                        <span class="article-tag">UX</span>
+                        <h3>Accesibilidad WCAG 2.1</h3>
+                        <p>Guía práctica para implementar estándares de accesibilidad</p>
+                        <div class="article-meta">
+                            <span class="author">Por: Sofia Chen</span>
+                            <span class="date">11 Mar 2026</span>
+                            <span class="reading-time">12 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+            </a>
+
+            <a class="article-full-link" href="detalle.html?item=article-6">
+                <article class="article-full-card" data-category="ui">
+                    <div class="article-full-image" style="background: linear-gradient(135deg, #C19B84, #9F7F68);"></div>
+                    <div class="article-full-content">
+                        <span class="article-tag">UI</span>
+                        <h3>Animaciones que mejoran UX</h3>
+                        <p>Cómo usar animaciones para guiar al usuario correctamente</p>
+                        <div class="article-meta">
+                            <span class="author">Por: Pedro Sánchez</span>
+                            <span class="date">10 Mar 2026</span>
+                            <span class="reading-time">6 min lectura</span>
+                        </div>
+                    </div>
+                </article>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN SOBRE -->
+    <section id="sobre" class="sobre">
+        <div class="sobre-container">
+            <h2>Sobre UXWAVE</h2>
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <h3>Nuestra misión</h3>
+                    <p>
+                        UXWAVE es una plataforma editorial dedicada a la educación y la difusión 
+                        de conocimiento en el campo del UX/UI y diseño digital. Nos proponemos crear 
+                        un espacio donde diseñadores, investigadores y profesionales del sector pueden 
+                        compartir sus experiencias, aprender de otras perspectivas y mantenerse al tanto 
+                        de las tendencias más relevantes de la industria.
+                    </p>
+                    <p>
+                        Creemos que el buen diseño es accesible, inclusivo y transformador. Por eso 
+                        nos comprometemos a ofrecer contenido de alta calidad que inspire y eduque 
+                        a nuestra comunidad global.
+                    </p>
+                </div>
+
+                <div class="sobre-team">
+                    <h3>Equipo editorial</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-avatar">JM</div>
+                            <h4>Jhojan Martinez</h4>
+                            <p>Director Editorial</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">AM</div>
+                            <h4>Andres Martinez</h4>
+                            <p>Editor de Contenidos</p>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar">JR</div>
+                            <h4>Juan J. Rodríguez</h4>
+                            <p>Investigador</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sobre-newsletter">
+                <h3>Suscríbete a nuestro newsletter</h3>
+                <p>Recibe nuestros artículos más destacados cada semana</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" placeholder="tu@email.com" required>
+                    <button type="submit" class="cta-button">Suscribirse</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>UXWAVE</h4>
+                    <p>Revista digital sobre UX, diseño y experiencia digital</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Enlaces rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#revista">Revista</a></li>
+                        <li><a href="#articulos">Artículos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes sociales</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Twitter</a>
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">Dribbble</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 UXWAVE. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

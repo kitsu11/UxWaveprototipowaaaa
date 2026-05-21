@@ -1,0 +1,418 @@
+/* ========================================
+   REVISTA VIEWER - ESTILOS CSS
+   ======================================== */
+
+/* Estilos específicos para el visor */
+:root {
+    --primary-bg: #1B2023;
+    --accent-color: #C17284;
+    --dark-gray: #2A2E31;
+    --light-gray: #E8E8E8;
+    --soft-white: #F5F5F5;
+    --text-dark: #1B2023;
+    --text-light: #E8E8E8;
+    --border-radius: 12px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Toolbar superior */
+.viewer-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(27, 32, 35, 0.98);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(193, 114, 132, 0.2);
+    padding: 1rem 2rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.viewer-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.viewer-title::before {
+    content: '📖';
+    font-size: 1.5rem;
+}
+
+.viewer-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.page-indicator {
+    background: rgba(193, 114, 132, 0.2);
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    min-width: 120px;
+    text-align: center;
+}
+
+.zoom-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(193, 114, 132, 0.1);
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid rgba(193, 114, 132, 0.2);
+}
+
+.zoom-btn, .nav-btn, .close-btn {
+    background: transparent;
+    border: 1px solid rgba(193, 114, 132, 0.3);
+    color: var(--text-light);
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.zoom-btn:hover, .nav-btn:hover, .close-btn:hover {
+    background: rgba(193, 114, 132, 0.1);
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+.zoom-btn:disabled, .nav-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.close-btn {
+    background: rgba(193, 114, 132, 0.9);
+    border: 1px solid var(--accent-color);
+    color: white;
+}
+
+.close-btn:hover {
+    background: rgba(193, 114, 132, 1);
+    border-color: var(--accent-color);
+    color: white;
+}
+
+/* Contenedor principal */
+.viewer-container {
+    margin-top: 80px;
+    padding: 2rem;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Book viewer */
+.book-viewer {
+    width: 100%;
+    max-width: 1000px;
+    perspective: 1000px;
+}
+
+.book-pages {
+    position: relative;
+    width: 100%;
+    height: 600px;
+    background: linear-gradient(135deg, #2A2E31, #1B2023);
+    border-radius: 8px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 1.2s ease-in-out;
+}
+
+.page.active {
+    transform: translateX(0) rotateY(0deg);
+    z-index: 10;
+}
+
+.page.prev {
+    transform: translateX(-100%) rotateY(25deg);
+    z-index: 5;
+}
+
+.page.next {
+    transform: translateX(100%) rotateY(-25deg);
+    z-index: 5;
+}
+
+.page img {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Estilos para páginas dobles (parejas) */
+.double-page {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.double-page img {
+    width: 48%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Page shadow effect */
+.page::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.3) 0%, transparent 30%);
+    pointer-events: none;
+}
+
+.page.active::before {
+    background: none;
+}
+
+/* Page turn corner effect */
+.page::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, transparent 50%, rgba(193, 114, 132, 0.1) 50%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.page.active::after {
+    opacity: 1;
+}
+
+/* Info panel */
+.viewer-info {
+    margin-top: 2rem;
+    background: rgba(42, 46, 49, 0.6);
+    border: 1px solid rgba(193, 114, 132, 0.2);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.viewer-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--light-gray);
+}
+
+.viewer-info p {
+    font-size: 0.9rem;
+    color: var(--light-gray);
+    opacity: 0.8;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.back-link:hover {
+    color: var(--text-light);
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .book-pages {
+        height: 500px;
+    }
+
+    .viewer-header {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .viewer-controls {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .viewer-header {
+        padding: 1rem;
+        gap: 0.5rem;
+    }
+
+    .viewer-title {
+        font-size: 1.1rem;
+    }
+
+    .viewer-title::before {
+        font-size: 1.3rem;
+    }
+
+    .book-pages {
+        height: 400px;
+    }
+
+    .zoom-controls {
+        display: none;
+    }
+
+    .page-indicator {
+        min-width: auto;
+    }
+
+    .viewer-container {
+        padding: 1rem;
+    }
+
+    .nav-btn {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .zoom-btn {
+        padding: 0.4rem 0.6rem;
+    }
+
+    .close-btn {
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .viewer-header {
+        position: relative;
+        margin-bottom: 1rem;
+    }
+
+    .viewer-container {
+        margin-top: 0;
+        padding: 1rem 0.5rem;
+    }
+
+    .book-pages {
+        height: 350px;
+    }
+
+    .viewer-title {
+        width: 100%;
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+    .viewer-controls {
+        width: 100%;
+        order: 3;
+        justify-content: center;
+    }
+
+    .nav-btn {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Keyboard shortcuts */
+.keyboard-hint {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(193, 114, 132, 0.9);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    pointer-events: none;
+    opacity: 0;
+    animation: fadeInOut 3s ease-in-out;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0; }
+    10%, 90% { opacity: 1; }
+}
+
+.zoom-value {
+    font-size: 0.9rem;
+    color: var(--light-gray);
+    min-width: 50px;
+    text-align: center;
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+    color: var(--light-gray);
+}
+
+.breadcrumb a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}

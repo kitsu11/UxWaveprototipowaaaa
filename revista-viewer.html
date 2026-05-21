@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visor de Revista - UXWAVE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="revista-viewer.css">
+</head>
+</head>
+<body>
+    <!-- Header con controles -->
+    <header class="viewer-header">
+        <div>
+            <span class="breadcrumb">
+                <a href="index.html#revista">← Revistas</a>
+            </span>
+        </div>
+        <div class="viewer-title" id="editionTitle">Cargando revista...</div>
+        <div class="viewer-controls">
+            <div class="zoom-controls">
+                <button class="zoom-btn" id="zoomOut" title="Alejar (-)">−</button>
+                <span class="zoom-value" id="zoomValue">100%</span>
+                <button class="zoom-btn" id="zoomIn" title="Acercar (+)">+</button>
+            </div>
+            <div class="page-indicator">
+                <span id="currentPage">1</span> / <span id="totalPages">20</span>
+            </div>
+            <button class="nav-btn" id="prevBtn" title="Página anterior (←)">← Anterior</button>
+            <button class="nav-btn" id="nextBtn" title="Página siguiente (→)">Siguiente →</button>
+            <a href="index.html#revista" class="close-btn" title="Volver al listado">✕ Cerrar</a>
+        </div>
+    </header>
+
+    <!-- Contenedor principal -->
+    <div class="viewer-container">
+        <div class="book-viewer">
+            <!-- Páginas del libro -->
+            <div class="book-pages" id="bookPages">
+                <!-- Las páginas se cargarán dinámicamente -->
+            </div>
+
+            <!-- Info panel -->
+            <div class="viewer-info">
+                <h3>Edición #01 — Inaugural: IA & UX Design</h3>
+                <p>Marzo 2026 | 20 páginas | Español</p>
+                <p>Usa las flechas del teclado (← →) o los botones para navegar entre páginas</p>
+                <a href="index.html#revista" class="back-link">Volver al listado de revistas →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hint de atajos de teclado -->
+    <div class="keyboard-hint" id="keyboardHint">
+        💡 Usa las flechas ← → para navegar o los botones arriba
+    </div>
+
+    <script>
+        // ========================================
+        // VISOR DE REVISTA CON ANIMACIÓN DE VOLTEO
+        // ========================================
+
+        class RevistaViewer {
+            constructor() {
+                this.currentPage = 0;
+                this.totalPages = 11; // Total de páginas: 1 sola + 9 parejas + 1 sola
+                this.scale = 1;
+                this.minScale = 0.8;
+                this.maxScale = 1.5;
+                this.scaleStep = 0.2;
+                this.edition = this.getEditionFromURL();
+                this.init();
+            }
+
+            getEditionFromURL() {
+                const params = new URLSearchParams(window.location.search);
+                return params.get('edition') || '1';
+            }
+
+            init() {
+                this.loadPages();
+                this.updateUI();
+                this.attachEventListeners();
+                this.showKeyboardHint();
+            }
+
+            loadPages() {
+                const bookPages = document.getElementById('bookPages');
+                bookPages.innerHTML = '';
+
+                for (let p = 0; p < this.totalPages; p++) {
+                    const page = document.createElement('div');
+                    page.className = 'page';
+                    if (p === 0) page.classList.add('active');
+
+                    if (p === 0) {
+                        // Página 1: solo imagen 1
+                        const img = document.createElement('img');
+                        img.src = `IMG/1.png`;
+                        img.alt = `Página 1`;
+                        img.style.transform = `scale(${this.scale})`;
+                        page.appendChild(img);
+                    } else if (p === 10) {
+                        // Página 11: solo imagen 20
+                        const img = document.createElement('img');
+                        img.src = `IMG/20.png`;
+                        img.alt = `Página 20`;
+                        img.style.transform = `scale(${this.scale})`;
+                        page.appendChild(img);
+                    } else {
+                        // Páginas 2-10: parejas ordenadas (2-3, 4-5, ..., 18-19)
+                        page.classList.add('double-page');
+                        const startImg = (p - 1) * 2 + 2; // p=1: 2, p=2:4, etc.
+                        const img1 = document.createElement('img');
+                        img1.src = `IMG/${startImg}.png`;
+                        img1.alt = `Página ${startImg}`;
+                        img1.style.transform = `scale(${this.scale})`;
+                        const img2 = document.createElement('img');
+                        img2.src = `IMG/${startImg + 1}.png`;
+                        img2.alt = `Página ${startImg + 1}`;
+                        img2.style.transform = `scale(${this.scale})`;
+                        page.appendChild(img1);
+                        page.appendChild(img2);
+                    }
+
+                    bookPages.appendChild(page);
+                }
+            }
+
+            attachEventListeners() {
+                document.getElementById('nextBtn').addEventListener('click', () => this.nextPage());
+                document.getElementById('prevBtn').addEventListener('click', () => this.prevPage());
+                document.getElementById('zoomIn').addEventListener('click', () => this.zoomIn());
+                document.getElementById('zoomOut').addEventListener('click', () => this.zoomOut());
+
+                // Keyboard navigation
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowRight') this.nextPage();
+                    if (e.key === 'ArrowLeft') this.prevPage();
+                    if (e.key === '+' || e.key === '=') this.zoomIn();
+                    if (e.key === '-') this.zoomOut();
+                });
+            }
+
+            nextPage() {
+                if (this.currentPage < this.totalPages - 1) {
+                    this.currentPage++;
+                    this.updatePages();
+                    this.updateUI();
+                }
+            }
+
+            prevPage() {
+                if (this.currentPage > 0) {
+                    this.currentPage--;
+                    this.updatePages();
+                    this.updateUI();
+                }
+            }
+
+            updatePages() {
+                const pages = document.querySelectorAll('.page');
+                pages.forEach((page, index) => {
+                    page.classList.remove('active', 'prev', 'next');
+
+                    if (index === this.currentPage) {
+                        page.classList.add('active');
+                    } else if (index < this.currentPage) {
+                        page.classList.add('prev');
+                    } else {
+                        page.classList.add('next');
+                    }
+                });
+            }
+
+            zoomIn() {
+                if (this.scale < this.maxScale) {
+                    this.scale = Math.min(this.scale + this.scaleStep, this.maxScale);
+                    this.updateZoom();
+                }
+            }
+
+            zoomOut() {
+                if (this.scale > this.minScale) {
+                    this.scale = Math.max(this.scale - this.scaleStep, this.minScale);
+                    this.updateZoom();
+                }
+            }
+
+            updateZoom() {
+                const pages = document.querySelectorAll('.page img');
+                pages.forEach(img => {
+                    img.style.transform = `scale(${this.scale})`;
+                });
+                document.getElementById('zoomValue').textContent = Math.round(this.scale * 100) + '%';
+            }
+
+            updateUI() {
+                document.getElementById('currentPage').textContent = this.currentPage + 1;
+                document.getElementById('totalPages').textContent = this.totalPages;
+
+                // Desabilitar botones en los extremos
+                document.getElementById('prevBtn').disabled = this.currentPage === 0;
+                document.getElementById('nextBtn').disabled = this.currentPage === this.totalPages - 1;
+
+                // Desabilitar zoom en límites
+                document.getElementById('zoomIn').disabled = this.scale >= this.maxScale;
+                document.getElementById('zoomOut').disabled = this.scale <= this.minScale;
+            }
+
+            showKeyboardHint() {
+                const hint = document.getElementById('keyboardHint');
+                setTimeout(() => {
+                    hint.style.display = 'none';
+                }, 3500);
+            }
+        }
+
+        // Inicializar visor cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', () => {
+            new RevistaViewer();
+        });
+    </script>
+</body>
+</html>

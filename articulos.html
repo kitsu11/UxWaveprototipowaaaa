@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artículos - UXWAVE</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="articulos.css">
+</head>
+<body>
+    <!-- HEADER CON NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="navbar-container">
+                <div class="navbar-logo">
+                    <a href="index.html">UXWAVE</a>
+                </div>
+                <ul class="navbar-menu">
+                    <li><a href="revista.html" class="nav-link">Revista</a></li>
+                    <li><a href="tendencias.html" class="nav-link">Tendencias</a></li>
+                    <li><a href="articulos.html" class="nav-link active">Artículos</a></li>
+                    <li><a href="publicar.html" class="nav-link">Publicar</a></li>
+                    <li><a href="#sobre" class="nav-link"></a></li>
+                </ul>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <section class="articulos-section">
+            <h1>Artículos</h1>
+            <p>Lee nuestros artículos detallados sobre temas de UX/UI y diseño.</p>
+            <div class="articles-list">
+                <a class="article-item" href="detalle.html?item=article-1">
+                    <h3>El futuro del UX Research</h3>
+                    <p>Explorando nuevas metodologías para entender mejor a los usuarios.</p>
+                </a>
+                <a class="article-item" href="detalle.html?item=article-2">
+                    <h3>Sistema de Diseño moderno</h3>
+                    <p>Cómo construir un design system consistente y escalable.</p>
+                </a>
+                <a class="article-item" href="detalle.html?item=article-5">
+                    <h3>Accesibilidad WCAG 2.1</h3>
+                    <p>Guía práctica para implementar estándares de accesibilidad.</p>
+                </a>
+                <a class="article-item" href="detalle.html?item=article-6">
+                    <h3>Animaciones que mejoran UX</h3>
+                    <p>Cómo usar animaciones para guiar al usuario correctamente.</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2026 UXWAVE. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+/* ========================================
+   TENDENCIAS - ESTILOS ESPECÍFICOS
+   ======================================== */
+
+/* MAIN CONTENT GENERAL */
+.main-content {
+    padding-top: 80px;
+    min-height: calc(100vh - 160px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    color: var(--light-gray);
+}
+
+.main-content h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+.main-content p {
+    color: var(--light-gray);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* CONTENIDO PARA TENDENCIAS */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 2rem auto;
+}
+
+.trend-item {
+    background: var(--dark-gray);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    border: 1px solid rgba(193, 114, 132, 0.1);
+    color: var(--light-gray);
+    text-decoration: none;
+}
+
+.trend-item h3 {
+    color: var(--text-light);
+}
+
+.trend-item p {
+    color: var(--light-gray);
+}
+
+.trend-item:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-5px);
+}
+
+/* SECCIÓN TENDENCIAS */
+.tendencias-section {
+    max-width: 1000px;
+    margin: 0 auto;
+}
